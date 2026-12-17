@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pearson Edexcel IAL Mechanics M2 (WME02) – Projectile Practice Paper</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Crimson Pro for exam-authentic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .math-serif {
+            font-family: 'Crimson Pro', Georgia, serif;
+        }
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000000;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .question-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 1.5rem !important;
+            }
+            .solution-box.hidden {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Sticky Top Action Bar (Hidden when printing) -->
+    <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-14 h-8 rounded-lg bg-slate-900 text-white font-bold text-xs tracking-wide">WME02</span>
+                <div>
+                    <h1 class="text-sm font-semibold text-slate-900 leading-tight">Mechanics M2 (2021–2024)</h1>
+                    <p class="text-xs text-slate-500">CH1: Projectile Compilation • 73 Marks</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="toggleAllBtn" onclick="toggleAllSolutions()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors flex items-center gap-1.5">
+                    <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    <span id="toggleAllText">Show All Solutions</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span>Print Worksheet</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Exam Sheet Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+        <!-- Exam Header Block -->
+        <div class="bg-white rounded-2xl border-2 border-slate-900 p-6 sm:p-8 mb-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-slate-900 pb-4 mb-5 gap-4">
+                <div>
+                    <p class="text-xs font-bold tracking-widest uppercase text-slate-500 mb-1">Pearson Edexcel International A Level</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Mechanics M2 (WME02)</h2>
+                    <p class="text-sm sm:text-base font-medium text-slate-700 mt-1">Topic Practice: CH1 – Projectile Motion (2021–2024)</p>
+                </div>
+                <div class="sm:text-right flex sm:flex-col justify-between items-center sm:items-end bg-slate-50 sm:bg-transparent p-3 sm:p-0 rounded-lg border sm:border-0 border-slate-200">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Marks</span>
+                    <span class="text-2xl font-bold text-slate-900">73</span>
+                </div>
+            </div>
+
+            <!-- Student Info & Instructions Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5 text-sm">
+                <div class="border border-slate-300 rounded-lg p-2.5 bg-slate-50/50">
+                    <span class="text-xs font-semibold text-slate-500 uppercase block">Candidate Name</span>
+                    <div class="h-5"></div>
+                </div>
+                <div class="border border-slate-300 rounded-lg p-2.5 bg-slate-50/50">
+                    <span class="text-xs font-semibold text-slate-500 uppercase block">Target Time</span>
+                    <span class="font-medium text-slate-800">90 Minutes</span>
+                </div>
+                <div class="border border-slate-300 rounded-lg p-2.5 bg-slate-50/50">
+                    <span class="text-xs font-semibold text-slate-500 uppercase block">Score Achieved</span>
+                    <span class="font-medium text-slate-800">_____ / 73</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <p class="font-semibold text-slate-900">Instructions & Assumptions:</p>
+                <ul class="list-disc list-inside space-y-1 text-slate-600">
+                    <li>Answer all <strong>SIX</strong> questions. Show all stages in your working clearly.</li>
+                    <li>Whenever a numerical value of $g$ is required, take $g = 9.8\,\mathrm{m\,s^{-2}}$.</li>
+                    <li>In calculations, give your answers to 2 or 3 significant figures where appropriate.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Questions List -->
+        <div class="space-y-6">
+
+            <!-- QUESTION 1 -->
+            <article class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-sm">1</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 font-mono">21MJ/7</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">[11 marks]</span>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-5 text-base leading-relaxed text-slate-800">
+                    <p class="italic text-slate-700">In this question, the unit vectors $\mathbf{i}$ and $\mathbf{j}$ are in a vertical plane, $\mathbf{i}$ being horizontal and $\mathbf{j}$ being vertically upwards.</p>
+
+                    <!-- Inline SVG Diagram for Q1 -->
+                    <div class="flex flex-col items-center my-3">
+                        <svg viewBox="0 0 360 140" class="w-full max-w-sm h-auto">
+                            <line x1="20" y1="115" x2="340" y2="115" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M 60 115 Q 180 -35 300 115" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <defs>
+                                <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                                </marker>
+                            </defs>
+                            <line x1="60" y1="115" x2="96" y2="43" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow1)"/>
+                            <text x="52" y="32" font-family="Crimson Pro, serif" font-size="14" fill="#0f172a">(6i + 12j) m s⁻¹</text>
+                            <circle cx="60" cy="115" r="2.5" fill="#0f172a"/>
+                            <text x="55" y="133" font-family="Crimson Pro, serif" font-size="15" font-style="italic" fill="#0f172a">A</text>
+                            <circle cx="300" cy="115" r="2.5" fill="#0f172a"/>
+                            <text x="295" y="133" font-family="Crimson Pro, serif" font-size="15" font-style="italic" fill="#0f172a">B</text>
+                        </svg>
+                    </div>
+
+
+                    <p>A small ball is projected with velocity $(6\mathbf{i} + 12\mathbf{j})\,\mathrm{m\,s^{-1}}$ from a fixed point $A$ on horizontal ground. The ball hits the ground at the point $B$, as shown in Figure 1. The motion of the ball is modelled as a particle moving freely under gravity.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(a)</span>
+                            <p>Find the distance $AB$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(4)</span>
+                    </div>
+
+                    <p>When the height of the ball above the ground is more than $h$ metres, the speed of the ball is less than $10\,\mathrm{m\,s^{-1}}$.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(b)</span>
+                            <p>Find the smallest possible value of $h$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(4)</span>
+                    </div>
+
+                    <p>When the ball is at the point $C$ on its path, the direction of motion of the ball is perpendicular to the direction of motion of the ball at the instant before it hits the ground at $B$.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(c)</span>
+                            <p>Find, in terms of $\mathbf{i}$ and $\mathbf{j}$, the velocity of the ball when it is at $C$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(3)</span>
+                    </div>
+
+                    <!-- Total & Solution Toggle -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleSolution('sol-1')" class="no-print text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                            <span>Toggle Worked Solution</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <p class="text-sm font-bold text-slate-900 ml-auto">(Total for Question 1 is 11 marks)</p>
+                    </div>
+
+                    <!-- Collapsible Worked Solution (Left Working, Right Explanation) -->
+                    <div id="sol-1" class="solution-box hidden bg-emerald-50/50 border border-emerald-200 rounded-xl overflow-hidden text-sm text-slate-800">
+                        <div class="bg-emerald-100/70 px-5 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                            <span class="font-bold text-emerald-900 uppercase text-xs tracking-wider">Worked Solution — Question 1</span>
+                            <span class="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide hidden md:inline">Left: Working  |  Right: Explanation</span>
+                        </div>
+                        <div class="divide-y divide-emerald-200/70">
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(a)</p>
+                                    <p>$0 = 12t - 4.9t^2$</p>
+                                    <p>$t(12 - 4.9t) = 0 \implies t = \dfrac{120}{49}\text{ s}$</p>
+                                    <p>$AB = 6 \times \dfrac{120}{49} = \dfrac{720}{49}\text{ m} \approx \mathbf{14.7\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Set vertical displacement $s_y = 0$ with $u_y = 12$ and $a = -9.8$ to find the time of flight ($t > 0$).</p>
+                                    <p>Multiply the constant horizontal speed ($u_x = 6$) by the flight time to get range $AB$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(b)</p>
+                                    <p>$6^2 + v_y^2 = 10^2 \implies v_y^2 = 64$</p>
+                                    <p>$64 = 12^2 - 2(9.8)h$</p>
+                                    <p>$19.6h = 80 \implies h = \dfrac{200}{49}\text{ m} \approx \mathbf{4.08\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>At speed $10\,\mathrm{m\,s^{-1}}$, use $v_x^2 + v_y^2 = v^2$ with constant $v_x = 6$ to find $v_y^2$.</p>
+                                    <p>Apply $v_y^2 = u_y^2 - 2gh$ vertically to find the height $h$ where the speed drops to $10\,\mathrm{m\,s^{-1}}$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(c)</p>
+                                    <p>$\mathbf{v}_B = 6\mathbf{i} - 12\mathbf{j}, \quad \mathbf{v}_C = 6\mathbf{i} + v_y\mathbf{j}$</p>
+                                    <p>$(6)(6) + (v_y)(-12) = 0 \implies v_y = 3$</p>
+                                    <p>$\mathbf{v}_C = \mathbf{(6\mathbf{i} + 3\mathbf{j})\,\mathrm{m\,s^{-1}}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>By symmetry, the ball hits $B$ with the opposite vertical velocity component ($-12$).</p>
+                                    <p>For perpendicular vectors, the dot product $\mathbf{v}_C \cdot \mathbf{v}_B = 0$. Solve for $v_y$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- QUESTION 2 -->
+            <article class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-sm">2</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 font-mono">22J/7</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">[16 marks]</span>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-5 text-base leading-relaxed text-slate-800">
+                    <p>A particle $P$ is projected from a fixed point $O$ on horizontal ground. The particle is projected with speed $u$ at an angle $\alpha$ above the horizontal. At the instant when the horizontal distance of $P$ from $O$ is $x$, the vertical distance of $P$ above the ground is $y$. The motion of $P$ is modelled as that of a particle moving freely under gravity.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(a)</span>
+                            <p>Show that $y = x\tan\alpha - \dfrac{gx^2}{2u^2}\left(1 + \tan^2\alpha\right)$</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(6)</span>
+                    </div>
+
+                    <p>A small ball is projected from the fixed point $O$ on horizontal ground. The ball is projected with speed $20\,\mathrm{m\,s^{-1}}$ at angle $\theta^\circ$ above the horizontal. A vertical pole $AB$, of height $2\,\mathrm{m}$, stands on the ground with $OA = 10\,\mathrm{m}$, as shown in Figure 2.</p>
+
+                    <!-- Inline SVG Diagram for Q2 -->
+                    <div class="flex flex-col items-center my-3">
+                        <svg viewBox="0 0 360 145" class="w-full max-w-sm h-auto">
+                            <line x1="20" y1="120" x2="340" y2="120" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="170" y1="120" x2="170" y2="85" stroke="#0f172a" stroke-width="2.5"/>
+                            <text x="165" y="138" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">A</text>
+                            <text x="165" y="78" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">B</text>
+                            <text x="176" y="106" font-family="Crimson Pro, serif" font-size="12" fill="#0f172a">2 m</text>
+                            <line x1="60" y1="128" x2="170" y2="128" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+                            <text x="102" y="142" font-family="Crimson Pro, serif" font-size="12" fill="#0f172a">10 m</text>
+                            <path d="M 60 120 Q 190 -20 315 120" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="5,3"/>
+                            <defs>
+                                <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                                </marker>
+                            </defs>
+                            <line x1="60" y1="120" x2="108" y2="75" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow2)"/>
+                            <text x="72" y="68" font-family="Crimson Pro, serif" font-size="13" fill="#0f172a">20 m s⁻¹</text>
+                            <path d="M 88 120 A 28 28 0 0 0 80 101" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                            <text x="91" y="112" font-family="Crimson Pro, serif" font-size="13" font-style="italic" fill="#0f172a">θ°</text>
+                            <text x="48" y="136" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">O</text>
+                            <text x="312" y="136" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">C</text>
+                        </svg>
+                    </div>
+
+                    <p>The ball is modelled as a particle moving freely under gravity and the pole is modelled as a rod. The path of the ball lies in the vertical plane containing $O$, $A$ and $B$. Using the model,</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(b)</span>
+                            <p>find the range of values of $\theta$ for which the ball will pass over the pole.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(3)</span>
+                    </div>
+
+                    <p>Given that $\theta = 40$ and that the ball first hits the ground at the point $C$,</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(c)</span>
+                            <p>find the speed of the ball at the instant it passes over the pole,</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(5)</span>
+                    </div>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(d)</span>
+                            <p>find the distance $OC$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(2)</span>
+                    </div>
+
+                    <!-- Total & Solution Toggle -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleSolution('sol-2')" class="no-print text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                            <span>Toggle Worked Solution</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <p class="text-sm font-bold text-slate-900 ml-auto">(Total for Question 2 is 16 marks)</p>
+                    </div>
+
+                    <!-- Collapsible Worked Solution (Left Working, Right Explanation) -->
+                    <div id="sol-2" class="solution-box hidden bg-emerald-50/50 border border-emerald-200 rounded-xl overflow-hidden text-sm text-slate-800">
+                        <div class="bg-emerald-100/70 px-5 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                            <span class="font-bold text-emerald-900 uppercase text-xs tracking-wider">Worked Solution — Question 2</span>
+                            <span class="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide hidden md:inline">Left: Working  |  Right: Explanation</span>
+                        </div>
+                        <div class="divide-y divide-emerald-200/70">
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(a)</p>
+                                    <p>$x = (u\cos\alpha)t \implies t = \dfrac{x}{u\cos\alpha}$</p>
+                                    <p>$y = (u\sin\alpha)t - \dfrac{1}{2}gt^2 = x\tan\alpha - \dfrac{gx^2}{2u^2\cos^2\alpha}$</p>
+                                    <p>$y = x\tan\alpha - \dfrac{gx^2}{2u^2}(1 + \tan^2\alpha)$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Write $t$ in terms of $x$ from horizontal motion, then substitute into the vertical displacement equation.</p>
+                                    <p>Use $\frac{1}{\cos^2\alpha} = \sec^2\alpha = 1 + \tan^2\alpha$ to obtain the required form.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(b)</p>
+                                    <p>$10\tan\theta - \dfrac{9.8(100)}{2(20^2)}(1 + \tan^2\theta) > 2$</p>
+                                    <p>$1.225\tan^2\theta - 10\tan\theta + 3.225 < 0$</p>
+                                    <p>$0.336 < \tan\theta < 7.827 \implies \mathbf{18.6 < \theta < 82.7}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Substitute $x = 10$, $u = 20$, and impose $y > 2$ so the ball clears the top of the pole.</p>
+                                    <p>Solve the resulting quadratic inequality in $\tan\theta$, then take $\arctan$ for both bounds.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(c)</p>
+                                    <p>$y = 10\tan 40^\circ - 1.225(1 + \tan^2 40^\circ) \approx 6.304\text{ m}$</p>
+                                    <p>$\frac{1}{2}mv^2 = \frac{1}{2}m(20^2) - m(9.8)(6.304)$</p>
+                                    <p>$v^2 = 276.44 \implies v \approx \mathbf{16.6\text{ m s}^{-1}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Find the exact height $y$ above the ground when $x = 10$ and $\theta = 40^\circ$.</p>
+                                    <p>Apply conservation of mechanical energy (KE lost = GPE gained) to find speed $v$ directly.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(d)</p>
+                                    <p>$OC = \dfrac{u^2\sin 2\theta}{g} = \dfrac{400\sin 80^\circ}{9.8} \approx \mathbf{40.2\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Use the horizontal range formula on level ground (or set $y = 0$ in the trajectory equation).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- QUESTION 3 -->
+            <article class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-sm">3</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 font-mono">23O/4</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">[12 marks]</span>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-5 text-base leading-relaxed text-slate-800">
+                    <p class="italic text-slate-700">In this question $\mathbf{i}$ and $\mathbf{j}$ are unit vectors, with $\mathbf{i}$ horizontal and $\mathbf{j}$ vertical.</p>
+
+                    <div class="flex flex-col items-center my-3">
+                        <svg viewBox="0 0 360 130" class="w-full max-w-sm h-auto">
+                            <line x1="20" y1="105" x2="340" y2="105" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M 60 105 Q 175 -10 290 105" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                            <defs>
+                                <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                                </marker>
+                            </defs>
+                            <line x1="60" y1="105" x2="105" y2="60" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow3)"/>
+                            <text x="108" y="55" font-family="Crimson Pro, serif" font-size="13" fill="#0f172a">(4i + 4j) m s⁻¹</text>
+                            <text x="54" y="122" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">A</text>
+                            <text x="286" y="122" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">B</text>
+                        </svg>
+                    </div>
+
+                    <p>The fixed points $A$ and $B$ lie on horizontal ground. At time $t = 0$, a particle $P$ is projected from $A$ with velocity $(4\mathbf{i} + 4\mathbf{j})\,\mathrm{m\,s^{-1}}$. Particle $P$ moves freely under gravity and hits the ground at $B$, as shown in Figure 3. At time $T_1$ seconds, $P$ is at its highest point above the ground.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(a)</span>
+                            <p>Find the value of $T_1$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(2)</span>
+                    </div>
+
+                    <p>At time $t = 0$, a particle $Q$ is also projected from $A$ but with velocity $(5\mathbf{i} + 7\mathbf{j})\,\mathrm{m\,s^{-1}}$. Particle $Q$ moves freely under gravity.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(b)</span>
+                            <p>Find the vertical distance between $Q$ and $P$ at time $T_1$ seconds, giving your answer to 2 significant figures.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(3)</span>
+                    </div>
+
+                    <p>At the instant when particle $P$ reaches $B$, particle $Q$ is moving at $\alpha^\circ$ below the horizontal.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(c)</span>
+                            <p>Find the value of $\alpha$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(4)</span>
+                    </div>
+
+                    <p>At time $T_2$ seconds, the direction of motion of $Q$ is perpendicular to the initial direction of motion of $Q$.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(d)</span>
+                            <p>Find the value of $T_2$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(3)</span>
+                    </div>
+
+                    <!-- Total & Solution Toggle -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleSolution('sol-3')" class="no-print text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                            <span>Toggle Worked Solution</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <p class="text-sm font-bold text-slate-900 ml-auto">(Total for Question 3 is 12 marks)</p>
+                    </div>
+
+                    <!-- Collapsible Worked Solution (Left Working, Right Explanation) -->
+                    <div id="sol-3" class="solution-box hidden bg-emerald-50/50 border border-emerald-200 rounded-xl overflow-hidden text-sm text-slate-800">
+                        <div class="bg-emerald-100/70 px-5 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                            <span class="font-bold text-emerald-900 uppercase text-xs tracking-wider">Worked Solution — Question 3</span>
+                            <span class="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide hidden md:inline">Left: Working  |  Right: Explanation</span>
+                        </div>
+                        <div class="divide-y divide-emerald-200/70">
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(a)</p>
+                                    <p>$0 = 4 - 9.8T_1 \implies T_1 = \dfrac{20}{49}\text{ s} \approx \mathbf{0.41\text{ s}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>At the highest point of $P$, its vertical velocity component $v_y = 0$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(b)</p>
+                                    <p>$y_Q - y_P = (7t - \frac{1}{2}gt^2) - (4t - \frac{1}{2}gt^2) = 3t$</p>
+                                    <p>$= 3 \times \dfrac{20}{49} = \dfrac{60}{49}\text{ m} \approx \mathbf{1.2\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>The $-\frac{1}{2}gt^2$ terms cancel because both particles share the same gravitational acceleration.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(c)</p>
+                                    <p>$t = 2T_1 = \dfrac{40}{49}\text{ s}$</p>
+                                    <p>$v_{Qy} = 7 - 9.8\left(\dfrac{40}{49}\right) = -1\text{ m s}^{-1}, \quad v_{Qx} = 5\text{ m s}^{-1}$</p>
+                                    <p>$\tan\alpha = \dfrac{1}{5} \implies \alpha = \mathbf{11.3}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>By symmetry, $P$ lands at $t = 2T_1$. Evaluate the velocity components of $Q$ at this instant.</p>
+                                    <p>Since $v_{Qy} < 0$, the angle below the horizontal satisfies $\tan\alpha = |v_{Qy}| / v_{Qx}$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(d)</p>
+                                    <p>$(5)(5) + (7)(7 - 9.8T_2) = 0$</p>
+                                    <p>$74 = 68.6T_2 \implies T_2 = \dfrac{74}{68.6} \approx \mathbf{1.08\text{ s}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Set the dot product of initial velocity $(5\mathbf{i} + 7\mathbf{j})$ and velocity at $T_2$ equal to $0$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- QUESTION 4 -->
+            <article class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-sm">4</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 font-mono">24J/8</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">[11 marks]</span>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-5 text-base leading-relaxed text-slate-800">
+                    <p class="italic text-slate-700">In this question $\mathbf{i}$ and $\mathbf{j}$ are unit vectors, with $\mathbf{i}$ horizontal and $\mathbf{j}$ vertical.</p>
+
+                    <div class="flex flex-col items-center my-3">
+                        <svg viewBox="0 0 360 140" class="w-full max-w-sm h-auto">
+                            <line x1="20" y1="115" x2="340" y2="115" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M 60 115 Q 180 -65 300 115" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <defs>
+                                <marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                                </marker>
+                            </defs>
+                            <line x1="60" y1="115" x2="94" y2="55" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow4)"/>
+                            <text x="100" y="54" font-family="Crimson Pro, serif" font-size="14" fill="#0f172a">(4i + 7j) m s⁻¹</text>
+                            <circle cx="60" cy="115" r="2.5" fill="#0f172a"/>
+                            <text x="54" y="133" font-family="Crimson Pro, serif" font-size="15" font-style="italic" fill="#0f172a">A</text>
+                            <circle cx="300" cy="115" r="2.5" fill="#0f172a"/>
+                            <text x="295" y="133" font-family="Crimson Pro, serif" font-size="15" font-style="italic" fill="#0f172a">B</text>
+                        </svg>
+                    </div>
+
+                    <p>The fixed points $A$ and $B$ lie on horizontal ground. At time $t = 0$, a particle $P$ is projected from $A$ with velocity $(4\mathbf{i} + 7\mathbf{j})\,\mathrm{m\,s^{-1}}$. Particle $P$ moves freely under gravity and hits the ground at $B$, as shown in Figure 4.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(a)</span>
+                            <p>Find the distance $AB$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(4)</span>
+                    </div>
+
+                    <p>The speed of $P$ is less than $5\,\mathrm{m\,s^{-1}}$ for an interval of length $T$ seconds.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(b)</span>
+                            <p>Find the value of $T$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(3)</span>
+                    </div>
+
+                    <p>At the instant when the direction of motion of $P$ is perpendicular to the initial direction of motion of $P$, the particle is $h$ metres above the ground.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(c)</span>
+                            <p>Find the value of $h$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(4)</span>
+                    </div>
+
+                    <!-- Total & Solution Toggle -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleSolution('sol-4')" class="no-print text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                            <span>Toggle Worked Solution</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <p class="text-sm font-bold text-slate-900 ml-auto">(Total for Question 4 is 11 marks)</p>
+                    </div>
+
+                    <!-- Collapsible Worked Solution (Left Working, Right Explanation) -->
+                    <div id="sol-4" class="solution-box hidden bg-emerald-50/50 border border-emerald-200 rounded-xl overflow-hidden text-sm text-slate-800">
+                        <div class="bg-emerald-100/70 px-5 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                            <span class="font-bold text-emerald-900 uppercase text-xs tracking-wider">Worked Solution — Question 4</span>
+                            <span class="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide hidden md:inline">Left: Working  |  Right: Explanation</span>
+                        </div>
+                        <div class="divide-y divide-emerald-200/70">
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(a)</p>
+                                    <p>$0 = 7t - 4.9t^2 \implies t = \dfrac{10}{7}\text{ s}$</p>
+                                    <p>$AB = 4 \times \dfrac{10}{7} = \dfrac{40}{7}\text{ m} \approx \mathbf{5.71\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Set $s_y = 0$ to find the total time of flight, then multiply by the constant horizontal speed $4\,\mathrm{m\,s^{-1}}$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(b)</p>
+                                    <p>$4^2 + v_y^2 = 5^2 \implies v_y = \pm 3\text{ m s}^{-1}$</p>
+                                    <p>$T = \dfrac{3 - (-3)}{9.8} = \dfrac{30}{49}\text{ s} \approx \mathbf{0.612\text{ s}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Find $v_y$ at the boundary speed $5\,\mathrm{m\,s^{-1}}$. The speed stays below $5$ between $v_y = +3$ and $v_y = -3$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(c)</p>
+                                    <p>$(4)(4) + 7v_y = 0 \implies v_y = -\dfrac{16}{7}\text{ m s}^{-1}$</p>
+                                    <p>$\left(-\dfrac{16}{7}\right)^2 = 7^2 - 19.6h \implies h = \dfrac{2145}{960.4} \approx \mathbf{2.23\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Use the dot product with $(4\mathbf{i} + 7\mathbf{j})$ equal to $0$ to find $v_y$.</p>
+                                    <p>Substitute into $v_y^2 = u_y^2 - 2gh$ to obtain the height $h$ directly.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- QUESTION 5 -->
+            <article class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-sm">5</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 font-mono">24MJ/7</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">[11 marks]</span>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-5 text-base leading-relaxed text-slate-800">
+                    <p class="italic text-slate-700">In this question the unit vectors $\mathbf{i}$ and $\mathbf{j}$ are in a vertical plane, $\mathbf{i}$ being horizontal and $\mathbf{j}$ being vertically upwards.</p>
+
+                     <div class="flex flex-col items-center my-3">
+                        <svg viewBox="0 0 360 135" class="w-full max-w-sm h-auto">
+                            <line x1="20" y1="108" x2="340" y2="108" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M 60 108 Q 180 -25 300 108" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                            <defs>
+                                <marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                                </marker>
+                            </defs>
+                            <line x1="60" y1="108" x2="92" y2="62" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow5)"/>
+                            <text x="0" y="58" font-family="Crimson Pro, serif" font-size="15" fill="#0f172a">(2ui + uj) m s⁻¹</text>
+                            <line x1="60" y1="118" x2="300" y2="118" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+                            <text x="165" y="132" font-family="Crimson Pro, serif" font-size="13" fill="#0f172a">80 m</text>
+                            <text x="48" y="122" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">O</text>
+                        </svg>
+                    </div>
+
+
+                    <p>A golf ball is hit from a point $O$ on horizontal ground and is modelled as a particle moving freely under gravity. The initial velocity of the ball is $(2u\mathbf{i} + u\mathbf{j})\,\mathrm{m\,s^{-1}}$. The ball first hits the horizontal ground at a point which is $80\,\mathrm{m}$ from $O$, as shown in Figure 5. Use the model to</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(a)</span>
+                            <p>show that $u = 14$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(6)</span>
+                    </div>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(b)</span>
+                            <p>find the total time, while the ball is in the air, for which the speed of the ball is greater than $7\sqrt{17}\,\mathrm{m\,s^{-1}}$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(5)</span>
+                    </div>
+
+                    <!-- Total & Solution Toggle -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleSolution('sol-5')" class="no-print text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                            <span>Toggle Worked Solution</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <p class="text-sm font-bold text-slate-900 ml-auto">(Total for Question 5 is 11 marks)</p>
+                    </div>
+
+                    <!-- Collapsible Worked Solution (Left Working, Right Explanation) -->
+                    <div id="sol-5" class="solution-box hidden bg-emerald-50/50 border border-emerald-200 rounded-xl overflow-hidden text-sm text-slate-800">
+                        <div class="bg-emerald-100/70 px-5 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                            <span class="font-bold text-emerald-900 uppercase text-xs tracking-wider">Worked Solution — Question 5</span>
+                            <span class="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide hidden md:inline">Left: Working  |  Right: Explanation</span>
+                        </div>
+                        <div class="divide-y divide-emerald-200/70">
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(a)</p>
+                                    <p>$0 = ut - 4.9t^2 \implies t = \dfrac{u}{4.9}$</p>
+                                    <p>$80 = 2u\left(\dfrac{u}{4.9}\right) \implies u^2 = 196 \implies \mathbf{u = 14}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Express the flight time in terms of $u$ from $s_y = 0$, then substitute into the horizontal distance $s_x = 80$.</p>
+                                    <p>Take the positive root since $u$ is a speed parameter.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(b)</p>
+                                    <p>$T_{\text{total}} = \dfrac{28}{9.8} = \dfrac{20}{7}\text{ s}$</p>
+                                    <p>$28^2 + v_y^2 = (7\sqrt{17})^2 = 833 \implies v_y = \pm 7\text{ m s}^{-1}$</p>
+                                    <p>$t_{\text{less}} = \dfrac{7 - (-7)}{9.8} = \dfrac{10}{7}\text{ s}$</p>
+                                    <p>$t_{\text{greater}} = \dfrac{20}{7} - \dfrac{10}{7} = \dfrac{10}{7}\text{ s} \approx \mathbf{1.43\text{ s}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>With $u = 14$, initial velocity is $(28\mathbf{i} + 14\mathbf{j})$. Find $v_y$ at the boundary speed $7\sqrt{17}$.</p>
+                                    <p>Subtract the interval where speed is less than $7\sqrt{17}$ from the total time of flight.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- QUESTION 6 -->
+            <article class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-sm">6</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 font-mono">24O/5</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">[12 marks]</span>
+                </div>
+
+                <div class="p-6 sm:p-7 space-y-5 text-base leading-relaxed text-slate-800">
+                    <p>The fixed points $X$ and $Y$ lie on horizontal ground.</p>
+                    <p>At time $t = 0$, a particle $P$ is projected from $X$ with speed $u\,\mathrm{m\,s^{-1}}$ at angle $\theta$ to the ground. Particle $P$ moves freely under gravity and first hits the ground at $Y$.</p>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(a)</span>
+                            <p>Show that $XY = \dfrac{u^2 \sin 2\theta}{g}$</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(6)</span>
+                    </div>
+
+                    <p>The points $A$ and $B$ lie on horizontal ground. A vertical pole $CD$ has length $5\,\mathrm{m}$. The end $C$ is fixed to the ground between $A$ and $B$, where $AC = 12\,\mathrm{m}$.</p>
+                    <p>At time $t = 0$, a particle $Q$ is projected from $A$ with speed $20\,\mathrm{m\,s^{-1}}$ at $60^\circ$ to the ground. Particle $Q$ moves freely under gravity, passes over the pole and first hits the ground at $B$, as shown in Figure 6.</p>
+
+                    <!-- Inline SVG Diagram for Q6 -->
+                    <div class="flex flex-col items-center my-3">
+                        <svg viewBox="0 0 360 150" class="w-full max-w-sm h-auto">
+                            <line x1="20" y1="120" x2="340" y2="120" stroke="#0f172a" stroke-width="1.5"/>
+                            <!-- Pole CD -->
+                            <line x1="155" y1="120" x2="155" y2="80" stroke="#0f172a" stroke-width="2.5"/>
+                            <text x="150" y="138" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">C</text>
+                            <text x="150" y="73" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">D</text>
+                            <text x="162" y="104" font-family="Crimson Pro, serif" font-size="12" fill="#0f172a">5 m</text>
+                            <!-- Distance AC -->
+                            <line x1="60" y1="130" x2="155" y2="130" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+                            <text x="95" y="144" font-family="Crimson Pro, serif" font-size="12" fill="#0f172a">12 m</text>
+                            <!-- Trajectory -->
+                            <path d="M 60 120 Q 190 -35 320 120" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="5,3"/>
+                            <!-- Velocity Vector -->
+                            <defs>
+                                <marker id="arrow6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                                </marker>
+                            </defs>
+                            <line x1="60" y1="120" x2="90" y2="68" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrow6)"/>
+                            <text x="64" y="62" font-family="Crimson Pro, serif" font-size="13" fill="#0f172a">20 m s⁻¹</text>
+                            <!-- Angle arc -->
+                            <path d="M 88 120 A 28 28 0 0 0 74 96" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+                            <text x="88" y="110" font-family="Crimson Pro, serif" font-size="12" fill="#0f172a">60°</text>
+                            <!-- Points A and B -->
+                            <text x="48" y="138" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">A</text>
+                            <text x="316" y="138" font-family="Crimson Pro, serif" font-size="14" font-style="italic" fill="#0f172a">B</text>
+                        </svg>
+                    </div>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(b)</span>
+                            <p>Find the distance $CB$.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(2)</span>
+                    </div>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex gap-3">
+                            <span class="font-bold text-slate-900">(c)</span>
+                            <p>Find the height of $Q$ above $D$ at the instant when $Q$ passes over the pole.</p>
+                        </div>
+                        <span class="font-bold text-slate-900 shrink-0">(4)</span>
+                    </div>
+
+                    <!-- Total & Solution Toggle -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleSolution('sol-6')" class="no-print text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                            <span>Toggle Worked Solution</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <p class="text-sm font-bold text-slate-900 ml-auto">(Total for Question 6 is 12 marks)</p>
+                    </div>
+
+                    <!-- Collapsible Worked Solution (Left Working, Right Explanation) -->
+                    <div id="sol-6" class="solution-box hidden bg-emerald-50/50 border border-emerald-200 rounded-xl overflow-hidden text-sm text-slate-800">
+                        <div class="bg-emerald-100/70 px-5 py-2.5 border-b border-emerald-200 flex items-center justify-between">
+                            <span class="font-bold text-emerald-900 uppercase text-xs tracking-wider">Worked Solution — Question 6</span>
+                            <span class="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide hidden md:inline">Left: Working  |  Right: Explanation</span>
+                        </div>
+                        <div class="divide-y divide-emerald-200/70">
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(a)</p>
+                                    <p>$0 = (u\sin\theta)t - \dfrac{1}{2}gt^2 \implies t = \dfrac{2u\sin\theta}{g}$</p>
+                                    <p>$XY = (u\cos\theta)t = \dfrac{u^2(2\sin\theta\cos\theta)}{g} = \mathbf{\dfrac{u^2\sin 2\theta}{g}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Set vertical displacement $s_y = 0$ to find the time of flight ($t > 0$).</p>
+                                    <p>Multiply by horizontal velocity $u\cos\theta$ and apply the double-angle identity $\sin 2\theta = 2\sin\theta\cos\theta$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(b)</p>
+                                    <p>$AB = \dfrac{20^2\sin 120^\circ}{9.8} = \dfrac{200\sqrt{3}}{9.8} \approx 35.355\text{ m}$</p>
+                                    <p>$CB = AB - 12 \approx \mathbf{23.4\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Substitute $u = 20$, $\theta = 60^\circ$, and $g = 9.8$ into the range formula from part (a) to get $AB$.</p>
+                                    <p>Subtract $AC = 12\,\mathrm{m}$ since $C$ lies between $A$ and $B$.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-12">
+                                <div class="md:col-span-7 p-4 space-y-1.5 overflow-x-auto">
+                                    <p class="font-bold text-slate-900">(c)</p>
+                                    <p>$12 = (20\cos 60^\circ)t = 10t \implies t = 1.2\text{ s}$</p>
+                                    <p>$y = (20\sin 60^\circ)(1.2) - 4.9(1.2)^2 \approx 13.729\text{ m}$</p>
+                                    <p>$\text{Height above } D = 13.729 - 5 \approx \mathbf{8.73\text{ m}}$</p>
+                                </div>
+                                <div class="md:col-span-5 p-4 bg-white/60 md:border-l border-t md:border-t-0 border-emerald-200/70 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <p class="font-semibold text-emerald-900 text-xs uppercase tracking-wider">Explanation</p>
+                                    <p>Find the time $t$ for $Q$ to travel horizontally $12\,\mathrm{m}$ to reach the pole.</p>
+                                    <p>Calculate its height $y$ above the ground at $t = 1.2\,\mathrm{s}$, then subtract the pole height ($5\,\mathrm{m}$).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Toggle Scripts -->
+    <script>
+        let allShown = false;
+
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        function toggleAllSolutions() {
+            const boxes = document.querySelectorAll('.solution-box');
+            const label = document.getElementById('toggleAllText');
+            allShown = !allShown;
+            boxes.forEach(box => {
+                if (allShown) {
+                    box.classList.remove('hidden');
+                } else {
+                    box.classList.add('hidden');
+                }
+            });
+            label.textContent = allShown ? 'Hide All Solutions' : 'Show All Solutions';
+        }
+    </script>
+</body>
+</html>
